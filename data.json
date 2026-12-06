@@ -374,7 +374,31 @@
    "programme": "Lundi 15 mars : arrivée des délégations\nMardi 16 mars : course d’orientation, tennis de table, Sandton City Express\nMercredi 17 mars : entraînement par équipe, temps libre, cérémonie d’ouverture\nJeudi 18 mars : volley, parcours d’obstacles, ultimate, lancer de vortex\nVendredi 19 mars : escalade vitesse, Croc City, cérémonie de clôture, bal\nSamedi 20 mars : départ des délégations\n(Programme prévisionnel, susceptible d’être modifié.)",
    "echeances": "À la charge des délégations invitées : billets d’avion et visas.",
    "contacts": "valerie.legentil@aefe.fr · joris.deniset@aefe.fr",
-   "dossier": "docs/lions-games-2027.pdf"
+   "dossier": "docs/lions-games-2027.pdf",
+   "participants": [
+    "jnb",
+    "cpt",
+    "lad",
+    "lun",
+    "mpm",
+    "bzv",
+    "kin",
+    "pnr",
+    "add",
+    "dar",
+    "nbo"
+   ],
+   "bilan": {},
+   "nbEleves": null,
+   "nbJO": null,
+   "criteres": "",
+   "inscriptionLien": "",
+   "inscriptionMail": "",
+   "candidature": "",
+   "reglement": "",
+   "lien": "",
+   "image": "",
+   "resultatType": ""
   },
   {
    "couleur": "soleil",
