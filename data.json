@@ -467,7 +467,27 @@
    "forfait": "300 € par personne, soit 3 000 € par délégation (8 élèves et 2 adultes)",
    "hebergement": "Centre d’estivage Jeunesse et Sport de Bouznika, à 2 minutes de la baie de Bouznika",
    "pilote": "Lycée René Descartes, Rabat",
-   "programme": "Déplacements : les équipes sont prises en charge à leur arrivée en gare ou à l’aéroport de Rabat. Le transport de l’établissement jusqu’à Rabat est à la charge des délégations."
+   "programme": "Déplacements : les équipes sont prises en charge à leur arrivée en gare ou à l’aéroport de Rabat. Le transport de l’établissement jusqu’à Rabat est à la charge des délégations.",
+   "datesTexte": "",
+   "hote": "",
+   "participants": [
+    "pnr"
+   ],
+   "bilan": {},
+   "nbEleves": null,
+   "nbJO": null,
+   "description": "",
+   "echeances": "",
+   "criteres": "",
+   "contacts": "",
+   "inscriptionLien": "",
+   "inscriptionMail": "",
+   "candidature": "",
+   "reglement": "",
+   "dossier": "",
+   "lien": "",
+   "image": "",
+   "resultatType": ""
   }
  ],
  "css": [
