@@ -159,5 +159,11 @@ window.ZAAO_D={
 "Derniers résultats":["Latest results", "Últimos resultados"],
 "{n} équipes":["{n} teams", "{n} equipas"],
 "Voir le classement":["See the ranking", "Ver a classificação"],
+"Support de présentation (PDF ou PowerPoint)":["Presentation slides (PDF or PowerPoint)", "Apresentação (PDF ou PowerPoint)"],
+"Rapport de la commission (PDF)":["Commission report (PDF)", "Relatório da comissão (PDF)"],
+"Fichier actuel":["Current file", "Ficheiro atual"],
+"Support":["Slides", "Apresentação"],
+"Rapport":["Report", "Relatório"],
+"Support de présentation":["Presentation slides", "Apresentação"],
 "Tous les pays":["All countries","Todos os países"]
 };
