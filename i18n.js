@@ -143,5 +143,18 @@ window.ZAAO_D={
 "Se déconnecter":["Sign out", "Sair"],
 "Connexion admin":["Admin sign-in", "Entrar como admin"],
 "Ouvrez l'appli depuis son adresse github.io pour passer en mode administrateur.":["Open the app from its github.io address to use administrator mode.", "Abra a aplicação a partir do endereço github.io para usar o modo de administrador."],
+"Rang (1, 2, 3… ou Coup de cœur, Prix spécial)":["Rank (1, 2, 3… or Favourite, Special prize)", "Classificação (1, 2, 3… ou Destaque, Prémio especial)"],
+"Établissement de la zone ZAAO":["ZAAO zone school", "Escola da zona ZAAO"],
+"Équipe ou établissement hors zone":["Team or school outside the zone", "Equipa ou escola fora da zona"],
+"Établissements de la zone ZAAO":["ZAAO zone schools", "Escolas da zona ZAAO"],
+"Voir tout le classement ({n} équipes)":["See full ranking ({n} teams)", "Ver classificação completa ({n} equipas)"],
+"Coller un classement complet":["Paste a full ranking", "Colar uma classificação completa"],
+"Une ligne par équipe : rang, équipe, puis éventuellement points ou temps, séparés par une tabulation (copier-coller depuis Excel) ou un point-virgule. Exemple : 1;Lycée Lyautey Casablanca;42 pts":["One line per team: rank, team, then optionally points or time, separated by a tab (copy-paste from Excel) or a semicolon.", "Uma linha por equipa: classificação, equipa, e opcionalmente pontos ou tempo, separados por tabulação ou ponto e vírgula."],
+"Classement général":["Overall ranking", "Classificação geral"],
+"Remplacer le classement existant de cette catégorie":["Replace the existing ranking for this category", "Substituir a classificação existente desta categoria"],
+"Importer":["Import", "Importar"],
+"{n} équipes reconnues, dont {z} de la zone ZAAO.":["{n} teams recognised, {z} from the ZAAO zone.", "{n} equipas reconhecidas, {z} da zona ZAAO."],
+"Aucune ligne reconnue.":["No line recognised.", "Nenhuma linha reconhecida."],
+"Erreur":["Error", "Erro"],
 "Tous les pays":["All countries","Todos os países"]
 };
