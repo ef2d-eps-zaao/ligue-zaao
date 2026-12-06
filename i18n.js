@@ -142,5 +142,6 @@ window.ZAAO_D={
 "Connexion impossible.":["Could not sign in.", "Não foi possível entrar."],
 "Se déconnecter":["Sign out", "Sair"],
 "Connexion admin":["Admin sign-in", "Entrar como admin"],
+"Ouvrez l'appli depuis son adresse github.io pour passer en mode administrateur.":["Open the app from its github.io address to use administrator mode.", "Abra a aplicação a partir do endereço github.io para usar o modo de administrador."],
 "Tous les pays":["All countries","Todos os países"]
 };
