@@ -306,7 +306,32 @@
    "titre": "Challenge inter-zones « Danse, joue, filme »",
    "type": "distance",
    "vedette": false,
-   "id": "danse-joue-filme-2027"
+   "id": "danse-joue-filme-2027",
+   "debut": "",
+   "fin": "",
+   "hote": "",
+   "participants": [
+    "jnb"
+   ],
+   "bilan": {},
+   "nbEleves": null,
+   "nbJO": null,
+   "delegations": "",
+   "forfait": "",
+   "pilote": "",
+   "hebergement": "",
+   "description": "",
+   "programme": "",
+   "criteres": "",
+   "contacts": "",
+   "inscriptionLien": "",
+   "inscriptionMail": "",
+   "candidature": "",
+   "reglement": "",
+   "dossier": "",
+   "lien": "",
+   "image": "",
+   "resultatType": ""
   },
   {
    "couleur": "ocean",
