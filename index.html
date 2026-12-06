@@ -465,7 +465,7 @@ const insBtn=a=>{const u=okUrl(a.inscriptionLien)?a.inscriptionLien.trim():'',m=
  if(u)return `<a class="btn sun" href="${esc(u)}" target="_blank" rel="noopener">${ic('form')} ${tr("S'inscrire")}</a>`;
  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return `<a class="btn sun" href="mailto:${esc(m)}?subject=${encodeURIComponent(tr('Inscription')+' — '+a.titre)}">${ic('mail')} ${tr("S'inscrire par mail")}</a>`;
  if(blob(a.candidature))return `<span class="help">${tr("Pour s'inscrire : remplir le dossier de candidature ci-dessus et le renvoyer à l'établissement hôte.")}</span>`;
- return `<span class="help">${tr("Modalités d'inscription communiquées prochainement.")}</span>`};
+ return ''};
 const docsA=a=>{const L=[['candidature','Dossier de candidature','sun'],['reglement','Règlement','pri'],['dossier','Dossier de présentation','']].filter(([k])=>blob(a[k]));return L.length?`<div class="acts">${L.map(([k,l,c])=>`<a class="btn ${c}" href="${blob(a[k])}" target="_blank" rel="noopener">${ic('dl')} ${tr(l)} (PDF)</a>`).join('')}</div>`:''};
 const infoA=a=>[['Dates',dates(a)],['Lieu',a.lieu],['Public visé',a.public],['Degré',DEG[a.degre]?tr(DEG[a.degre]):''],['Établissement hôte',hoteName(a)],['Sports et activités',a.sports],['Délégations et effectifs',a.delegations],['Forfait séjour',a.forfait],['Hébergement',a.hebergement],['Pilote',a.pilote]];
 const secsA=a=>[['Programme',a.programme],['Échéances et candidature',a.echeances],['Critères de sélection',a.criteres],['Contacts',a.contacts]].filter(x=>x[1]).map(([k,v])=>`<div><h3 style="font-size:20px;margin-bottom:6px">${esc(tr(k))}</h3><div class="txt">${linkify(v)}</div></div>`).join('');
@@ -716,7 +716,7 @@ function bindForms(){
    b.textContent=tr('Enregistrement…');const d={actionId:aId,etabId:f.elements.etabId.value,classe:f.elements.classe.value,nbEleves:num(f.elements.nbEleves.value),joueurs,videoId,lien,commentaire:f.elements.commentaire.value.trim(),createdBy:S.me||'',createdAt:new Date().toISOString()};
    await S.db.collection('remontees').add(d);S.dirty=false;S.pre.remontee='';toast(tr('Résultats envoyés. Merci !'));renderBody(true)}catch(e){b.disabled=false;b.textContent=tr('Soumettre');toast(e?.code?errMsg(e):tr("L'envoi de la vidéo a échoué : réessayez ou partagez un lien."))}}}
 }
-const APP_URL=location.origin+location.pathname;const APP_VER='6 déc. 2026 · 11 h 40';
+const APP_URL=location.origin+location.pathname;const APP_VER='6 déc. 2026 · 11 h 45';
 function showInstall(){modal(`${mhead(tr("Ajouter l'icône Ligue ZAAO à l'écran d'accueil"),'','c-acacia')}<div class="mb">
  <div class="acts" style="align-items:center;gap:18px"><img src="icon-192.png" alt="${tr('Icône Ligue ZAAO')}" style="width:96px;height:96px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.25)"><div style="flex:1;min-width:180px"><p style="margin:0 0 8px">${tr("Lien de l'appli :")}</p><p class="fixed" style="overflow-wrap:anywhere;font-weight:500">${APP_URL}</p></div></div>
  <div class="acts"><button class="btn pri" data-copyurl>${tr('Copier le lien')}</button>${S.dl?`<button class="btn" data-iconsave>${ic('dl')} ${tr("Télécharger l'icône")}</button>`:''}</div>
