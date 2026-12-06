@@ -510,13 +510,14 @@
    "id": "brelot"
   },
   {
-   "email": "",
+   "email": "joris.deniset@aefe.fr",
    "etabId": "jnb",
    "fonction": "Formateur EF2D EPS de la zone",
    "nom": "Joris DENISET",
-   "ordre": 2,
+   "ordre": 1,
    "photo": "",
-   "id": "deniset"
+   "id": "deniset",
+   "pays": ""
   },
   {
    "email": "",
