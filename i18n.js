@@ -156,5 +156,8 @@ window.ZAAO_D={
 "{n} équipes reconnues, dont {z} de la zone ZAAO.":["{n} teams recognised, {z} from the ZAAO zone.", "{n} equipas reconhecidas, {z} da zona ZAAO."],
 "Aucune ligne reconnue.":["No line recognised.", "Nenhuma linha reconhecida."],
 "Erreur":["Error", "Erro"],
+"Derniers résultats":["Latest results", "Últimos resultados"],
+"{n} équipes":["{n} teams", "{n} equipas"],
+"Voir le classement":["See the ranking", "Ver a classificação"],
 "Tous les pays":["All countries","Todos os países"]
 };

@@ -141,7 +141,11 @@ details.more{border-top:1px solid var(--line);padding-top:10px}details.more summ
 .tb.bil{width:100%;border-collapse:collapse}.tb.bil th,.tb.bil td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.tb.bil input{width:90px}.tb.bil td .flg{margin-right:6px}
 .cond{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--sol);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-weight:600}.cond svg{flex:none;margin-top:2px}.cond a{white-space:nowrap;margin-left:4px}
 .navh{margin:8px 12px 4px;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(251,243,226,.55)}.navadm a{min-height:36px;padding:6px 12px;font-size:14px;opacity:.85}
-.row.ed{cursor:pointer}.row.ed:hover{outline:2px solid var(--sol);outline-offset:-2px}.row.zaao{background:rgba(242,182,50,.12)}
+.row.ed{cursor:pointer}.row.ed:hover{outline:2px solid var(--sol);outline-offset:-2px}.lres{display:grid;gap:10px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--sol);border-radius:12px;padding:14px 16px;cursor:pointer}.lres:hover{background:var(--sand)}
+.lres-h b{display:block;font:700 22px 'Barlow Condensed',sans-serif;color:var(--ink)}.lres-h span{color:var(--muted);font-size:14px}
+.lres-p,.lres-z{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.lres-p span,.lres-z span{display:inline-flex;align-items:center;gap:6px;font:600 16px 'Barlow Condensed',sans-serif;color:var(--ink)}.lres-p .rank{width:auto;min-width:38px;height:28px;font-size:15px;font-style:normal}
+.lres-z small{font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}.lres-z .flg{margin:0}.lres-z b{color:var(--accent)}.lres-l{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:700;font-size:15px}
+.row.zaao{background:rgba(242,182,50,.12)}
 .flags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0 0}.flags .flg{margin:0;width:22px;height:15px}.flags span{font:700 13px 'Barlow Condensed',sans-serif;color:var(--muted)}.flags small{margin-left:6px;color:var(--muted);font-size:13px}
 .parts h3{font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:8px}.parts h3 b{font:400 18px 'Anton',Impact,sans-serif;background:var(--sol);color:var(--acacia);border-radius:999px;padding:0 10px}
 .pchips{display:flex;flex-wrap:wrap;gap:8px}.pchip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px 5px 8px;font:600 15px 'Barlow Condensed',sans-serif;color:var(--ink);cursor:pointer}.pchip:hover{background:var(--sand)}
@@ -652,17 +656,24 @@ function calGrid(){const base=new Date();base.setDate(1);base.setMonth(base.getM
 function dueCard(x){const d=new Date(x.date+'T12:00'),n=daysTo(x.date);return `<button class="due" data-open="action:${esc(x.a.id)}"><div class="due-d c-${acol(x.a)}"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString(LOC[S.lang],{month:'short'}).replace('.',''))}</span><span>${d.getFullYear()}</span></div><div class="due-t"><span class="cd">${n<0?tr('En cours'):n===0?tr("Aujourd'hui"):n===1?tr('Demain'):tr('Dans {n} jours',{n})} · ${esc(tr(TYPES[x.a.type]||'Événement'))}</span><h3>${esc(x.a.titre)}</h3><p>${esc(x.text)}</p></div></button>`}
 function pageAgenda(){const today=iso(new Date()),up=deadlines().filter(x=>(x.end||x.date)>=today);
  return `<div class="home"><div>${calGrid()}</div><div><h2 class="sec" style="margin-top:0">${tr('À venir')}</h2><div class="dues">${up.length?up.slice(0,8).map(dueCard).join(''):`<p class="help">${tr('Aucun événement à venir.')}</p>`}</div></div></div>`}
+function lastRes(){const today=iso(new Date());const withR=S.actions.filter(a=>S.resultats.some(r=>r.actionId===a.id)||bilanOf(a).eleves!=null).sort((x,y)=>String(y.fin||y.debut||'').localeCompare(String(x.fin||x.debut||'')));const a=withR.find(x=>(x.fin||x.debut||'')<=today)||withR[0];if(!a)return '';
+ const rs=S.resultats.filter(r=>r.actionId===a.id).sort(rsort),n=rs.length,podium=rs.filter(r=>['1','2','3'].includes(String(r.rang))).slice(0,3);
+ const best={};for(const r of rs)if(r.etabId&&E(r.etabId)&&(!best[r.etabId]||rkv(r)<rkv(best[r.etabId])))best[r.etabId]=r;const Z=Object.values(best).sort(rsort);
+ return `<h2 class="sec">${tr('Derniers résultats')}</h2><button class="lres" data-open="action:${esc(a.id)}"><div class="lres-h"><b>${esc(a.titre)}</b><span>${esc([a.lieu,n>3?tr('{n} équipes',{n}):''].filter(Boolean).join(' · '))}</span></div>
+ ${podium.length?`<div class="lres-p">${podium.map(r=>`<span><i class="rank r${r.rang}">${esc(rl(r.rang))}</i>${resName(r)}</span>`).join('')}</div>`:''}
+ ${Z.length?`<div class="lres-z"><small>${tr('Zone ZAAO')}</small>${Z.map(r=>`<span>${flag(E(r.etabId))}${esc(nomCourt(E(r.etabId)))} <b>${esc(rl(r.rang))}</b></span>`).join('')}</div>`:''}
+ <span class="lres-l">${tr('Voir le classement')} ${ic('chev')}</span></button>`}
 function pageAccueil(){
  const today=iso(new Date()),next=(()=>{const up=deadlines().filter(x=>x.date>=today);return [up.find(x=>x.a.type!=='distance')||up[0]||deadlines().find(x=>(x.end||x.date)>=today)].filter(Boolean)})();
  const news=[...S.news].sort((a,b)=>String(b.date).localeCompare(String(a.date))).filter(n=>match(n,['titre','texte','categorie'])).slice(0,3);
  return `<div class="welcome"><div><h2>${esc(tr('Bienvenue sur la ligue ZAAO'))}</h2></div></div>
- <h2 class="sec" style="margin-top:0">${tr('Le prochain événement')}</h2><div class="dues home1">${next.length?next.map(dueCard).join(''):`<p class="help">${tr('Aucun événement à venir.')}</p>`}</div><p><a href="#actions">${tr('Voir toutes les actions')}</a></p>
+ <h2 class="sec" style="margin-top:0">${tr('Le prochain événement')}</h2><div class="dues home1">${next.length?next.map(dueCard).join(''):`<p class="help">${tr('Aucun événement à venir.')}</p>`}</div><p><a href="#actions">${tr('Voir toutes les actions')}</a></p>${lastRes()}
  ${!news.length&&!S.admin?'':`<h2 class="sec">${tr('Les news')}</h2>`}
  ${!news.length&&!S.admin?'':news.length?`<div class="list">${news.map(n=>`<button class="row" data-open="news:${esc(n.id)}" style="align-items:flex-start"><span class="badge sq" style="width:64px;height:64px">${img(n.image)||`<img src="logo.png" alt="">`}</span><div class="t"><span class="tag">${esc(n.categorie||'')}</span><b>${esc(n.titre)}</b><small style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--body)">${esc(n.texte)}</small><small>${esc(fd(n.date))}</small></div>${ic('chev')}</button>`).join('')}</div>`:empty(S.news.length?tr('Aucun résultat pour cette recherche.'):tr('Aucune actualité pour le moment.'),tr('Publiez la première actualité avec « Ajouter ».'))}`}
 const PAGES={
  accueil:{t:()=>tr('Accueil'),n:()=>tr('Accueil'),i:'home',add:'news',l:pageAccueil,c:'soleil',sep:1},
  actions:{t:()=>tr('Les actions {s}',{s:short(curSeason())}),n:()=>tr('Les actions'),i:'bolt',s:1,add:'actions',h:headActions,l:listActions,c:'laterite'},
- resultats:{vis:()=>S.resultats.length>0,t:()=>tr('Participation et résultats'),n:()=>tr('Participation et résultats'),i:'medal',s:1,h:headPR,l:listPR,c:'ocean'},
+ resultats:{vis:()=>false,t:()=>tr('Participation et résultats'),n:()=>tr('Participation et résultats'),i:'medal',s:1,h:headPR,l:listPR,c:'ocean'},
  remontee:{adm:1,hid:1,t:()=>tr('Remontée des résultats'),n:()=>tr('Remontée des résultats'),i:'crown',h:formRemontee,l:listMesRemontees,form:'frem',c:'ocean'},
  etablissements:{t:()=>tr('Établissements affiliés {s}',{s:ss()}),n:()=>tr('Établissements affiliés {s}',{s:ss()}),i:'school',s:1,add:'etablissements',h:headEtabs,l:listEtabs,c:'kalahari'},
  commission:{t:()=>tr('La commission'),n:()=>tr('La commission'),i:'people',add:()=>(S.f.ctab||'membres')==='rapports'?'rapports':'css',h:headCss,l:listCss,c:'laterite',sep:1},
@@ -716,7 +727,7 @@ function bindForms(){
    b.textContent=tr('Enregistrement…');const d={actionId:aId,etabId:f.elements.etabId.value,classe:f.elements.classe.value,nbEleves:num(f.elements.nbEleves.value),joueurs,videoId,lien,commentaire:f.elements.commentaire.value.trim(),createdBy:S.me||'',createdAt:new Date().toISOString()};
    await S.db.collection('remontees').add(d);S.dirty=false;S.pre.remontee='';toast(tr('Résultats envoyés. Merci !'));renderBody(true)}catch(e){b.disabled=false;b.textContent=tr('Soumettre');toast(e?.code?errMsg(e):tr("L'envoi de la vidéo a échoué : réessayez ou partagez un lien."))}}}
 }
-const APP_URL=location.origin+location.pathname;const APP_VER='6 déc. 2026 · 11 h 45';
+const APP_URL=location.origin+location.pathname;const APP_VER='6 déc. 2026 · 11 h 50';
 function showInstall(){modal(`${mhead(tr("Ajouter l'icône Ligue ZAAO à l'écran d'accueil"),'','c-acacia')}<div class="mb">
  <div class="acts" style="align-items:center;gap:18px"><img src="icon-192.png" alt="${tr('Icône Ligue ZAAO')}" style="width:96px;height:96px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.25)"><div style="flex:1;min-width:180px"><p style="margin:0 0 8px">${tr("Lien de l'appli :")}</p><p class="fixed" style="overflow-wrap:anywhere;font-weight:500">${APP_URL}</p></div></div>
  <div class="acts"><button class="btn pri" data-copyurl>${tr('Copier le lien')}</button>${S.dl?`<button class="btn" data-iconsave>${ic('dl')} ${tr("Télécharger l'icône")}</button>`:''}</div>
