@@ -681,7 +681,7 @@ function renderNav(){const r=route();const ok=([,p])=>!p.hid&&(!p.exp||canExp())
  document.documentElement.lang=S.lang==='pt'?'pt-PT':S.lang}
 function renderWho(){const w=$('#who');
  if(!S.started)w.innerHTML=`<b>${tr('Connexion…')}</b>${tr('Vérification de votre accès.')}`;
- else if(S.gh)w.innerHTML=`<b>${tr('Administrateur·rice')}</b>${tr('Vous pouvez tout modifier.')}<br><button data-ghlogout>${tr('Se déconnecter')}</button>`;
+ else if(S.gh)w.innerHTML=`<b>${tr('Administrateur·rice')}</b>${tr('Vous pouvez tout modifier.')}<br><small style="opacity:.7">${tr('Version')} : ${APP_VER}</small><br><button data-ghlogout>${tr('Se déconnecter')}</button>`;
  else if(S.snap&&!S.admin)w.innerHTML=`<b>${tr('Consultation')}</b>${tr('Accès libre, sans compte.')}<br><button data-ghlogin>${tr('Connexion admin')}</button>`;
  else if(S.off)w.innerHTML=`<b>${tr('Non connecté·e')}</b>${tr("Ouvrez l'appli connecté·e à votre compte Claude pour voir les données de la ligue.")}`;
  else if(S.admin)w.innerHTML=`<b>${tr('Administrateur·rice')}</b>${tr('Vous pouvez tout modifier.')}`;
@@ -716,7 +716,7 @@ function bindForms(){
    b.textContent=tr('Enregistrement…');const d={actionId:aId,etabId:f.elements.etabId.value,classe:f.elements.classe.value,nbEleves:num(f.elements.nbEleves.value),joueurs,videoId,lien,commentaire:f.elements.commentaire.value.trim(),createdBy:S.me||'',createdAt:new Date().toISOString()};
    await S.db.collection('remontees').add(d);S.dirty=false;S.pre.remontee='';toast(tr('Résultats envoyés. Merci !'));renderBody(true)}catch(e){b.disabled=false;b.textContent=tr('Soumettre');toast(e?.code?errMsg(e):tr("L'envoi de la vidéo a échoué : réessayez ou partagez un lien."))}}}
 }
-const APP_URL=location.origin+location.pathname;
+const APP_URL=location.origin+location.pathname;const APP_VER='6 déc. 2026 · 11 h 40';
 function showInstall(){modal(`${mhead(tr("Ajouter l'icône Ligue ZAAO à l'écran d'accueil"),'','c-acacia')}<div class="mb">
  <div class="acts" style="align-items:center;gap:18px"><img src="icon-192.png" alt="${tr('Icône Ligue ZAAO')}" style="width:96px;height:96px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.25)"><div style="flex:1;min-width:180px"><p style="margin:0 0 8px">${tr("Lien de l'appli :")}</p><p class="fixed" style="overflow-wrap:anywhere;font-weight:500">${APP_URL}</p></div></div>
  <div class="acts"><button class="btn pri" data-copyurl>${tr('Copier le lien')}</button>${S.dl?`<button class="btn" data-iconsave>${ic('dl')} ${tr("Télécharger l'icône")}</button>`:''}</div>
