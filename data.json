@@ -645,12 +645,13 @@
   {
    "commission": "C1",
    "date": "2026-12-03",
-   "dossier": "",
+   "dossier": "docs/mxbnso1o-rapport-css-zaao-commission-1-3-decembre.pdf",
    "lien": "",
    "resume": "",
    "saison": "2026-2027",
    "titre": "Commission du sport scolaire 1",
-   "id": "c1-2026"
+   "id": "c1-2026",
+   "support": "docs/mxbnsljo-css-zaao-reunion-commission-n-1-3-decemb.pdf"
   }
  ],
  "config": {
