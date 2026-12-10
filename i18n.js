@@ -165,5 +165,6 @@ window.ZAAO_D={
 "Support":["Slides", "Apresentação"],
 "Rapport":["Report", "Relatório"],
 "Support de présentation":["Presentation slides", "Apresentação"],
+"Les personnes ressources sur la zone":["Resource people across the zone", "As pessoas de referência na zona"],
 "Tous les pays":["All countries","Todos os países"]
 };
