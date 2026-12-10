@@ -166,5 +166,6 @@ window.ZAAO_D={
 "Rapport":["Report", "Relatório"],
 "Support de présentation":["Presentation slides", "Apresentação"],
 "Les personnes ressources sur la zone":["Resource people across the zone", "As pessoas de referência na zona"],
+"Voir la carte des pôles":["See the hub map", "Ver o mapa dos polos"],
 "Tous les pays":["All countries","Todos os países"]
 };
